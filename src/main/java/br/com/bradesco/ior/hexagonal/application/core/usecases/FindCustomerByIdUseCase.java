@@ -1,0 +1,19 @@
+package br.com.bradesco.ior.hexagonal.application.core.usecases;
+
+import br.com.bradesco.ior.hexagonal.application.core.domain.Customer;
+import br.com.bradesco.ior.hexagonal.application.ports.in.FindCustomerByIdInputPort;
+import br.com.bradesco.ior.hexagonal.application.ports.out.FindCustomerByIdOutputPort;
+
+public class FindCustomerByIdUseCase implements FindCustomerByIdInputPort {
+
+    private final FindCustomerByIdOutputPort findCustomerByIdOutputPort;
+
+    public FindCustomerByIdUseCase(FindCustomerByIdOutputPort findCustomerByIdOutputPort) {
+        this.findCustomerByIdOutputPort = findCustomerByIdOutputPort;
+    }
+
+    @Override
+    public Customer find(String id) {
+        return findCustomerByIdOutputPort.find(id).orElseThrow(() -> new RuntimeException("Customer not found"));
+    }
+}
